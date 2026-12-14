@@ -23,6 +23,13 @@ npm run build
 npm run preview
 ```
 
+## Browser edition
+
+**Play in Browser** opens `/play/`. The Pages workflow downloads a versioned
+`ColosseumBlood-Web.zip` from `romajs/game-downloads`, verifies its SHA-256, and
+extracts the game and its background soundtrack into `dist/play/`.
+Update the pinned release and hash in the Pages workflow for each Web build.
+
 ## Release integration
 
 The game release workflow publishes stable filenames:

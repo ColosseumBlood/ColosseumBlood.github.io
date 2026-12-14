@@ -36,6 +36,21 @@ jobs:
       - name: Build production site
         run: npm run build
 
+      - name: Install the browser build
+        env:
+          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/colosseum-blood-web-f2a1d12
+          WEB_SHA256: f2a1d12d936142ae7ce058f09a779ec7b16d06db8492fd41bd911136e15d140d
+        run: |
+          archive="$RUNNER_TEMP/ColosseumBlood-Web.zip"
+          curl --fail --location --silent --show-error --retry 3 "$WEB_RELEASE/ColosseumBlood-Web.zip" --output "$archive"
+          printf '%s  %s\n' "$WEB_SHA256" "$archive" | sha256sum -c -
+          mkdir -p dist/play
+          unzip -q "$archive" -d dist/play
+          for file in index.html index.pck index.wasm romajs-game-studios.png; do
+            test -s "dist/play/$file"
+          done
+          test -n "$(find dist/play -maxdepth 1 -name 'soundtrack-*.pck' -size +0c -print -quit)"
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
