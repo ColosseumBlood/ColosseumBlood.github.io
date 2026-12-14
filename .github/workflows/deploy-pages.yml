@@ -38,8 +38,8 @@ jobs:
 
       - name: Install the browser build
         env:
-          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/colosseum-blood-web-perf-b363b27
-          WEB_SHA256: b363b2759ea3630c13904d492bcc73a0c19e9ab716121f1cf26498f8b3396327
+          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/colosseum-blood-web-balanced-82833f6
+          WEB_SHA256: 82833f6cb5540292018883bf1a1cf2f5d7d21129478c960c97b9dd652ee82d91
         run: |
           archive="$RUNNER_TEMP/ColosseumBlood-Web.zip"
           curl --fail --location --silent --show-error --retry 3 "$WEB_RELEASE/ColosseumBlood-Web.zip" --output "$archive"
