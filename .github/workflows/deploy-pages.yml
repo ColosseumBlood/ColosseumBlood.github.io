@@ -38,9 +38,9 @@ jobs:
 
       - name: Install the browser build
         env:
-          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/colosseum-blood-web-modes-c0ce97f
-          WEB_SHA256: 425339327d99ac474e2e311a9f3e9c5a54ba513e7cd0dd8c9a187a4bda2543c1
-          ONLINE_ENDPOINT: ${{ vars.COLOSSEUM_ONLINE_ENDPOINT }}
+          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/colosseum-blood-web-gameplay-a01d1ed
+          WEB_SHA256: fc0d1bdc0d0c62c29e1e8513f32644fba837f2f05e61a4f2c10d591128f6aba3
+          ONLINE_ENDPOINT: "" # Offline-focused release. Restore the permanent endpoint when online is ready.
         run: |
           archive="$RUNNER_TEMP/ColosseumBlood-Web.zip"
           curl --fail --location --silent --show-error --retry 3 "$WEB_RELEASE/ColosseumBlood-Web.zip" --output "$archive"
