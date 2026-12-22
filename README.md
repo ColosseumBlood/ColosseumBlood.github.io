@@ -29,6 +29,11 @@ npm run preview
 `ColosseumBlood-Web.zip` from `romajs/game-downloads`, verifies its SHA-256, and
 extracts the game and its background soundtrack into `dist/play/`.
 Update the pinned release and hash in the Pages workflow for each Web build.
+The `COLOSSEUM_ONLINE_ENDPOINT` repository variable configures the online beta
+Worker WSS origin. The workflow writes it into the browser configuration after
+verifying the game archive. The game checks availability before opening the
+multiplayer lobby. Story, Survival, and Tournament remain playable even during
+service outages.
 
 ## Release integration
 

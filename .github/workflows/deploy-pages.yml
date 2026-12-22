@@ -38,8 +38,9 @@ jobs:
 
       - name: Install the browser build
         env:
-          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/colosseum-blood-web-full-hd-f9ff456
-          WEB_SHA256: f9ff4569c220ca7913248b22b81f5313bc90ca3bb6496ca093d4d00fce8d2371
+          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/colosseum-blood-web-modes-c76a40b
+          WEB_SHA256: 9be4b1b5f96e1ff56fd8b94fcb28f60897fc967b467a9768e9ed643299fe95d4
+          ONLINE_ENDPOINT: ${{ vars.COLOSSEUM_ONLINE_ENDPOINT }}
         run: |
           archive="$RUNNER_TEMP/ColosseumBlood-Web.zip"
           curl --fail --location --silent --show-error --retry 3 "$WEB_RELEASE/ColosseumBlood-Web.zip" --output "$archive"
@@ -50,6 +51,14 @@ jobs:
             test -s "dist/play/$file"
           done
           test -n "$(find dist/play -maxdepth 1 -name 'soundtrack-*.pck' -size +0c -print -quit)"
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          const endpoint = process.env.ONLINE_ENDPOINT || '';
+          if (endpoint && !/^wss:\/\/[a-z0-9.-]+(?::[0-9]+)?$/i.test(endpoint)) {
+            throw new Error('COLOSSEUM_ONLINE_ENDPOINT must be a WSS origin');
+          }
+          writeFileSync('dist/play/online-config.js', `window.romajsOnlineEndpoint = ${JSON.stringify(endpoint)};\n`);
+          JS
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
